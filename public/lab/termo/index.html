@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERMO · Solver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="app">
+  <header class="masthead">
+    <div class="masthead-line masthead-line--top">
+      <span class="masthead-meta">Guia de palavras</span>
+      <span class="masthead-meta">Pt-BR · 5 letras</span>
+    </div>
+    <h1 class="masthead-title">O Solver de <em>Termo</em></h1>
+    <div class="masthead-line masthead-line--bot">
+      <span class="masthead-rule-word">Edição diária</span>
+      <span class="masthead-meta">Você joga · ele resolve</span>
+    </div>
+  </header>
+
+  <!-- Loading -->
+  <div id="scr-load" class="screen active">
+    <div class="loading">
+      <div class="spinner"></div>
+      <span id="load-txt">Carregando lista de palavras...</span>
+    </div>
+  </div>
+
+  <!-- Mode select -->
+  <div id="scr-mode" class="screen">
+    <p class="section-label">Selecione o modo de jogo</p>
+
+    <div class="mode-cards">
+      <div class="mode-card" data-mode="normal" onclick="selectMode('normal')">
+        <span class="mode-icon"><i data-lucide="square"></i></span>
+        <div class="mode-name">Normal</div>
+        <div class="mode-desc">1 palavra · 6 tentativas</div>
+      </div>
+      <div class="mode-card" data-mode="dueto" onclick="selectMode('dueto')">
+        <span class="mode-icon"><i data-lucide="copy"></i></span>
+        <div class="mode-name">Dueto</div>
+        <div class="mode-desc">2 palavras · 7 tentativas</div>
+      </div>
+      <div class="mode-card" data-mode="quarteto" onclick="selectMode('quarteto')">
+        <span class="mode-icon"><i data-lucide="grid-2x2"></i></span>
+        <div class="mode-name">Quarteto</div>
+        <div class="mode-desc">4 palavras · 9 tentativas</div>
+      </div>
+    </div>
+
+    <div class="how-box">
+      <p class="section-label" style="margin-bottom:12px">Cores do resultado</p>
+      <div class="legend">
+        <div class="legend-item"><div class="ltile g">G</div> Verde — lugar certo</div>
+        <div class="legend-item"><div class="ltile a">A</div> Amarelo — lugar errado</div>
+        <div class="legend-item"><div class="ltile c">C</div> Cinza — não existe</div>
+      </div>
+    </div>
+
+    <button class="btn-start" id="btn-start" disabled onclick="startGame()">
+      Selecione um modo para começar
+    </button>
+  </div>
+
+  <!-- Game -->
+  <div id="scr-game" class="screen">
+    <div class="game-top">
+      <div class="game-top-left">
+        <span class="game-mode-label" id="g-mode-label">NORMAL</span>
+        <button class="btn-change-mode" onclick="resetToMenu()" title="Trocar modo"><i data-lucide="undo-2"></i> modo</button>
+      </div>
+      <div class="game-top-right">
+        <div class="sug-tag" id="sug-tag" style="display:none"><i data-lucide="zap"></i> SACRIFICE</div>
+        <span class="attempt-pill">Tentativa <b id="g-attempt">1</b>/<b id="g-max">6</b></span>
+      </div>
+    </div>
+
+    <div class="sug-instruction-box" id="sug-instruction-box">
+      <div class="sug-step">1. Abra <a href="https://term.ooo" target="_blank" rel="noopener">term.ooo</a> e digite:</div>
+      <div class="sug-word-display" id="sug-word-display"></div>
+      <div class="sug-step">2. Marque nas letras abaixo as cores do resultado: <span class="color-legend">cinza → verde → amarelo</span></div>
+    </div>
+    <div class="sug-hint-bar" id="sug-hint-bar"></div>
+
+    <div class="boards-row" id="boards-row"></div>
+    <div class="cands-row" id="cands-row"></div>
+
+    <div class="action-row">
+      <button class="btn-confirm" id="btn-confirm" onclick="confirmFeedback()">
+        Próxima tentativa <span class="bc-arrow"><i data-lucide="arrow-right"></i></span>
+      </button>
+      <button class="btn-undo" id="btn-undo" onclick="undoFeedback()" disabled title="Desfazer última tentativa">
+        <i data-lucide="undo-2"></i> Voltar
+      </button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="scr-result" class="screen">
+    <div class="result-wrap">
+      <span class="result-emoji" id="r-emoji"><i data-lucide="party-popper"></i></span>
+      <div class="result-title" id="r-title">Incrível!</div>
+      <div class="result-sub" id="r-sub"></div>
+      <button class="btn-again" onclick="resetToMenu()"><i data-lucide="rotate-ccw"></i> &nbsp;Jogar novamente</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="__noise" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;mix-blend-mode:multiply;opacity:.5"></canvas>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

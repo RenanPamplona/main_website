@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === Tokens — paleta "Nórdico Coral Vibrante" ===================== */
+/* Base ardósia do Nord + accent coral vivo. Tipografia/noise herdados da roleta. */
+:root {
+  --bg: #eceff4;
+  --surface: #e5e9f0;
+  --surface-2: #d8dee9;
+  --border: #c2cad8;
+  --text: #2e3440;
+  --text-muted: #4c566a;
+  --accent: #ed2f4f;
+  --accent-hover: #d81f40;
+  --accent-contrast: #ffffff;
+  --accent-2: #9b3a48;
+  --shadow: 0 8px 24px -12px rgba(46, 52, 64, 0.18);
+}
+
+.dark {
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --surface-2: #434c5e;
+  --border: #4c566a;
+  --text: #eceff4;
+  --text-muted: #9aa3b5;
+  --accent: #ff6377;
+  --accent-hover: #ff8593;
+  --accent-contrast: #2e3440;
+  --accent-2: #ec7480;
+  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-2: var(--accent-2);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Fraunces no peso/ótica que a roleta usa: variável, optical-sizing automático,
+   peso default (400) e tracking levemente fechado nos destaques. */
+.font-display {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Glow decorativo de fundo atrás do hero (sutil, usa o accent do tema). */
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 60vh;
+  background: radial-gradient(
+    60% 80% at 50% 0%,
+    color-mix(in oklab, var(--accent) 22%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}

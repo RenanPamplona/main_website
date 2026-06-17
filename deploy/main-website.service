@@ -1,0 +1,32 @@
+[Unit]
+Description=renanrp.dev (Next.js — site principal)
+After=network.target
+
+[Service]
+Type=simple
+# Roda como o mesmo usuário do deploy (renan) pra evitar dor de cabeça de
+# permissão — o rsync/npm install escrevem como renan, então o serviço lê/roda
+# os mesmos arquivos sem atrito. O hardening abaixo já isola o processo.
+User=renan
+WorkingDirectory=/opt/main-website
+EnvironmentFile=/etc/main-website.env
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --port ${PORT} --hostname ${HOST}
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/main-website/.next
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictRealtime=true
+# Não habilite MemoryDenyWriteExecute — quebra o JIT do V8.
+
+[Install]
+WantedBy=multi-user.target
